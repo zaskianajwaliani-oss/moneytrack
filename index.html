@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="MoneyTrack - Kelola keuangan pribadi dengan mudah.">
+  <title>MoneyTrack — Keuangan Pribadi</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MoneyTrack</span></a>
+      <p class="nav-caption">MENU UTAMA</p>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="transactions">↕ <span>Transaksi</span></button>
+      <button class="nav-item" data-page="budget">◎ <span>Anggaran</span></button>
+      <div class="sidebar-bottom"><div class="avatar">MT</div><div><b>Keuangan Saya</b><small>Personal account</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">KEUANGAN PRIBADI</p><h1 id="page-title">Dashboard</h1></div>
+        <button class="primary-btn" id="add-top">＋ Tambah transaksi</button>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="welcome"><div><p class="eyebrow light">RINGKASAN KEUANGAN</p><h2>Atur uangmu, capai tujuanmu.</h2><p>Pantau pemasukan dan pengeluaran dalam satu tempat.</p></div><div class="welcome-icon">✦</div></div>
+        <div class="stats-grid">
+          <article class="stat-card balance"><div class="stat-head"><span>Total saldo</span><span class="stat-icon">◈</span></div><strong id="total-balance">Rp0</strong><small>Saldo saat ini</small></article>
+          <article class="stat-card"><div class="stat-head"><span>Total pemasukan</span><span class="stat-icon green">↗</span></div><strong id="total-income">Rp0</strong><small>Berdasarkan transaksi</small></article>
+          <article class="stat-card"><div class="stat-head"><span>Total pengeluaran</span><span class="stat-icon red">↘</span></div><strong id="total-expense">Rp0</strong><small>Berdasarkan transaksi</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Arus keuangan</h3><p>Perbandingan pemasukan dan pengeluaran</p></div><span class="pill">Keseluruhan</span></div><div class="chart" id="chart"><div class="chart-empty">Belum ada data transaksi</div></div><div class="chart-legend"><span><i class="dot income-dot"></i>Pemasukan</span><span><i class="dot expense-dot"></i>Pengeluaran</span></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Catatan keuangan</h3><p>Ringkasan aktivitasmu</p></div></div><div class="quick-stat"><span>Jumlah transaksi</span><b id="transaction-count">0</b></div><div class="quick-stat"><span>Rata-rata pengeluaran</span><b id="average-expense">Rp0</b></div><button class="outline-btn full" data-go="transactions">Lihat semua transaksi →</button></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Transaksi terbaru</h3><p>Aktivitas keuangan terakhir</p></div><button class="text-btn" data-go="transactions">Lihat semua</button></div><div id="recent-list" class="transaction-list"><div class="empty-state">Belum ada transaksi. Tambahkan transaksi pertamamu!</div></div></article>
+      </section>
+
+      <section class="page" id="transactions">
+        <div class="panel"><div class="panel-heading"><div><h3>Semua transaksi</h3><p>Kelola seluruh pemasukan dan pengeluaranmu.</p></div><button class="primary-btn" id="add-inline">＋ Tambah</button></div>
+          <div class="filters"><input id="search" type="search" placeholder="Cari transaksi..."><select id="filter-type"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+          <div id="all-list" class="transaction-list"><div class="empty-state">Belum ada transaksi.</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="budget">
+        <div class="panel budget-panel"><div class="panel-heading"><div><h3>Anggaran bulanan</h3><p>Tentukan batas pengeluaran agar keuangan tetap terkontrol.</p></div></div>
+          <form id="budget-form" class="budget-form"><label for="budget-limit">Batas pengeluaran bulanan (Rp)</label><div class="budget-input-row"><input id="budget-limit" type="number" min="0" step="1000" placeholder="Contoh: 2000000" required><button class="primary-btn">Simpan anggaran</button></div></form>
+          <div class="budget-summary"><div class="budget-values"><div><small>Batas anggaran</small><b id="budget-total">Rp0</b></div><div><small>Pengeluaran bulan ini</small><b id="budget-spent">Rp0</b></div></div><div class="progress-track"><div id="budget-progress"></div></div><p id="budget-note">Atur anggaran untuk mulai memantau pengeluaran.</p></div>
+        </div>
+      </section>
+      <footer>© <span id="year"></span> MoneyTrack. Kelola keuangan dengan lebih bijak.</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button class="active" data-page="dashboard">▦<small>Home</small></button><button data-page="transactions">↕<small>Transaksi</small></button><button data-page="budget">◎<small>Anggaran</small></button></nav>
+
+  <dialog id="transaction-dialog">
+    <form id="transaction-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">CATAT KEUANGAN</p><h2 id="dialog-title">Tambah transaksi</h2></div><button type="button" class="close-btn" id="close-dialog">×</button></div>
+      <input type="hidden" id="edit-id">
+      <label for="description">Nama transaksi</label><input id="description" maxlength="60" placeholder="Contoh: Belanja bulanan" required>
+      <div class="form-row"><div><label for="amount">Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" placeholder="50000" required></div><div><label for="type">Jenis</label><select id="type"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div></div>
+      <div class="form-row"><div><label for="category">Kategori</label><select id="category"><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Gaji</option><option>Bonus</option><option>Pendidikan</option><option>Kesehatan</option><option>Lainnya</option></select></div><div><label for="date">Tanggal</label><input id="date" type="date" required></div></div>
+      <div class="dialog-actions"><button type="button" class="outline-btn" id="cancel-dialog">Batal</button><button class="primary-btn">Simpan transaksi</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
